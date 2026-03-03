@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>叶家乐 · 个人官网</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 仅电脑端适配：设置最小宽度；不做移动端响应式 -->
+  <style>
+    /* =========
+       基础色板（仅灰阶）
+       ========= */
+    :root {
+      --bg: #ffffff;          /* 背景白 */
+      --text: #222222;        /* 主文本深灰 */
+      --muted: #666666;       /* 次文本灰 */
+      --line: #e5e7eb;        /* 分隔线浅灰 */
+      --card: #f7f7f7;        /* 卡片底浅灰 */
+    }
+
+    /* =========
+       全局排版与栅格
+       ========= */
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Microsoft Yahei", "Helvetica Neue", Arial, "Noto Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    /* 仅电脑端：限制最小宽度，避免移动端布局挤压 */
+    body {
+      min-width: 1024px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* 页面统一内容宽度容器 */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========
+       首页首屏（全屏高度、居中）
+       ========= */
+    .hero {
+      height: 100vh;                  /* 全屏高度 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .name {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* 圆形头像占位：使用浅灰边框，轻微阴影，hover轻微放大 */
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      transition: transform 320ms ease;
+      will-change: transform;
+    }
+    .avatar:hover {
+      transform: scale(1.05);
+    }
+
+    /* =========
+       模块区通用样式（滚动渐入初始状态）
+       ========= */
+    section {
+      padding: 80px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 28px;
+    }
+
+    .section {
+      opacity: 0;                       /* 初始透明 */
+      transform: translateY(24px);      /* 初始下移 */
+      transition:
+        opacity 640ms ease,
+        transform 640ms ease;
+      will-change: opacity, transform;
+    }
+
+    /* 渐入后状态 */
+    .section.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* 关于我正文 */
+    .about-text {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    /* =========
+       技能区：卡片网格
+       ========= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3列网格，电脑端 */
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 20px;
+      font-size: 16px;
+      color: var(--text);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+      transition:
+        transform 220ms ease,
+        box-shadow 220ms ease;
+      will-change: transform;
+    }
+
+    /* 轻微放大及抬升阴影 */
+    .card:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.07);
+    }
+
+    /* 卡片也做滚动渐入（用于渐入时的微小延迟） */
+    .card.reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 520ms ease,
+        transform 520ms ease;
+    }
+    .card.reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* =========
+       无障碍：用户偏好减少动效时关闭动画
+       ========= */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 首页首屏 -->
+  <header class="hero">
+    <div class="hero-inner container section">
+      <h1 class="name">叶家乐</h1>
+      <p class="subtitle">土木转产品 · 现跨境电商从业者</p>
+      <!-- 圆形头像占位图：请将 avatar.jpg 放在与本文件同目录 -->
+      <img class="avatar" src="avatar.jpg" alt="叶家乐头像占位图" />
+    </div>
+  </header>
+
+  <!-- 关于我 -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-text">
+        <p>26岁，曾是土木行业产品相关从业者，</p>
+        <p>现转型跨境电商，专注产品与运营，喜欢简洁、高效、可落地的东西。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能区 -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+
+      <!-- 三列网格，6个卡片 -->
+      <div class="grid">
+        <div class="card reveal">跨境电商运营</div>
+        <div class="card reveal">产品思维</div>
+        <div class="card reveal">需求梳理</div>
+        <div class="card reveal">项目跟进</div>
+        <div class="card reveal">数据分析基础</div>
+        <div class="card reveal">跨行业学习能力</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交互脚本：滚动渐入与轻微延迟控制 -->
+  <script>
+    // =========
+    // 滚动渐入：使用 IntersectionObserver 监听元素进入视口
+    // =========
+    (function () {
+      // 选择所有需渐入的模块（含首屏中的 .section）
+      const sections = Array.from(document.querySelectorAll('.section'));
+
+      // 技能卡片独立做渐入，并添加微小延迟以形成队列感
+      const cards = Array.from(document.querySelectorAll('.card.reveal'));
+
+      // 统一的观察器：threshold 设置较低，元素稍入视口即触发
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // 仅观察一次即可，不再重复触发
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.12
+      });
+
+      // 观察模块
+      sections.forEach((el) => observer.observe(el));
+
+      // 观察卡片，并设置顺序延迟（通过行列顺序自然产生层次感）
+      cards.forEach((card, idx) => {
+        // 每张卡片增加一个逐步延迟（避免过度，控制在 0–180ms）
+        const delay = Math.min(idx * 60, 180);
+        card.style.transitionDelay = delay + 'ms';
+        observer.observe(card);
+      });
+
+      // =========
+      // 性能微优化：在滚动时避免主线程长阻塞
+      // =========
+      // 这里无需额外 scroll 事件，IO 已足够；避免频繁读写样式。
+    })();
+  </script>
+</body>
+</html>
